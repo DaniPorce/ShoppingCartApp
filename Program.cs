@@ -32,7 +32,7 @@ class Program
             Console.WriteLine("3. Calcola totale");
             Console.WriteLine("4. Esci");
             Console.Write("Scegli un'opzione: ");
-            string choice = Console.ReadLine();
+            string choice = Console.ReadLine() ?? string.Empty;
 
             switch (choice)
             {
@@ -59,10 +59,15 @@ class Program
     static void AddItem()
     {
         Console.Write("Inserisci il nome dell'articolo: ");
-        string name = Console.ReadLine();
+        string name = Console.ReadLine()?.Trim() ?? string.Empty;
+        if (string.IsNullOrWhiteSpace(name))
+        {
+            Console.WriteLine("Il nome dell'articolo non puo essere vuoto.");
+            return;
+        }
 
         Console.Write("Inserisci il prezzo dell'articolo: ");
-        if (decimal.TryParse(Console.ReadLine(), out decimal price))
+        if (decimal.TryParse(Console.ReadLine(), out decimal price) && price >= 0)
         {
             cart.Add(new Item(name, price));
             Console.WriteLine($"Articolo '{name}' aggiunto con successo.");
